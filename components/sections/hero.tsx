@@ -1,102 +1,81 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
+import { ArrowDown, Mail, Phone } from "lucide-react";
+import { Github } from "@/components/ui/github-icon";
 import { profile } from "@/data/profile";
 
+const socials = [
+  { label: "GitHub", href: profile.github, Icon: Github, external: true },
+  { label: "Email", href: `mailto:${profile.email}`, Icon: Mail, external: false },
+  { label: "Phone", href: `tel:${profile.phone}`, Icon: Phone, external: false }
+];
+
 export function Hero() {
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 900], [0, 180]);
-  const opacity = useTransform(scrollY, [0, 620], [1, 0.22]);
-
   return (
-    <section className="relative flex min-h-screen items-end overflow-hidden bg-radial-grid px-5 pb-12 pt-28 md:px-8 md:pb-20">
-      <motion.div style={{ y, opacity }} className="absolute inset-0 grid-mask" aria-hidden="true" />
-      <div className="absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-teal/10 blur-3xl animate-drift" aria-hidden="true" />
-      <div className="absolute bottom-10 right-0 h-96 w-96 rounded-full bg-amber/10 blur-3xl" aria-hidden="true" />
+    <section id="intro" className="on-dark relative flex min-h-screen items-end overflow-hidden bg-ink text-white">
+      <div className="absolute inset-0 overflow-hidden lg:left-auto lg:w-[58%]">
+        <Image
+          src="/praise.jpg"
+          alt="Portrait of Praise Daniel"
+          fill
+          priority
+          sizes="(min-width: 1024px) 58vw, 100vw"
+          className="animate-drift object-cover object-[50%_12%] saturate-[0.85]"
+        />
+      </div>
+      <div className="absolute inset-0 bg-ink/35 lg:hidden" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-transparent lg:hidden" aria-hidden="true" />
+      <div
+        className="absolute inset-0 hidden bg-gradient-to-r from-ink from-40% via-ink/70 to-transparent lg:block"
+        aria-hidden="true"
+      />
 
-      <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[1.12fr_.88fr] lg:items-end">
-        <div className="relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-8 inline-flex items-center gap-3 rounded-md border border-teal/30 bg-teal/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.28em] text-teal"
-          >
-            <span className="size-2 rounded-full bg-teal shadow-[0_0_18px_rgba(0,201,177,.9)]" />
-            {profile.availability}
-          </motion.div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 pt-40 text-center md:px-10 md:pb-24 lg:pb-28 lg:text-left">
+        <p className="animate-rise text-sm font-medium uppercase tracking-[0.25em] text-glow [animation-delay:150ms]">
+          Hello
+        </p>
+        <h1 className="animate-rise mt-4 max-w-4xl font-display text-5xl leading-[1.08] [animation-delay:300ms] md:text-7xl lg:max-w-[42rem] lg:text-6xl xl:text-7xl">
+          I&apos;m {profile.name}, a software engineer based in {profile.location}.
+        </h1>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 44, filter: "blur(12px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-5xl font-display text-[5rem] leading-[0.86] text-white sm:text-[7rem] lg:text-[9.6rem]"
+        <div className="animate-rise mt-10 flex flex-col gap-4 [animation-delay:500ms] sm:flex-row sm:justify-center lg:justify-start">
+          <a
+            href="#about"
+            className="bg-white px-8 py-4 text-center text-sm font-medium uppercase tracking-[0.2em] text-ink transition hover:bg-glow hover:text-white"
           >
-            Platforms,
-            <br />
-            <span className="text-teal">Not Pages.</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.28 }}
-            className="mt-8 max-w-2xl text-lg leading-8 text-muted md:text-xl"
+            More about me
+          </a>
+          <a
+            href="#contact"
+            className="border border-white/70 px-8 py-4 text-center text-sm font-medium uppercase tracking-[0.2em] transition hover:bg-white hover:text-ink"
           >
-            {profile.summary}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.42 }}
-            className="mt-10 flex flex-wrap gap-3"
-          >
-            <a href="#work" className="rounded-md bg-teal px-5 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-obsidian transition hover:bg-white">
-              View Systems
-            </a>
-            <a href="#services" className="rounded-md border border-white/15 bg-white/5 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-text transition hover:border-amber/40 hover:bg-amber/10 hover:text-amber">
-              Services
-            </a>
-          </motion.div>
+            Get in touch
+          </a>
         </div>
 
-        <motion.aside
-          initial={{ opacity: 0, x: 38 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="premium-border scanline relative z-10 overflow-hidden rounded-xl bg-ink/72 p-5 shadow-glow backdrop-blur-xl md:p-6"
-        >
-          <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-teal">System Identity</span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">2026</span>
-          </div>
-
-          <div className="space-y-5">
-            {[
-              ["Name", profile.name],
-              ["Role", profile.title],
-              ["Alias", profile.alias],
-              ["Location", `${profile.location} / Remote`],
-              ["Primary Mode", "Architecture -> Build -> Deploy -> Recover"]
-            ].map(([label, value]) => (
-              <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 border-b border-white/5 pb-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-dim">{label}</span>
-                <span className="text-sm font-medium text-text">{value}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            {profile.metrics.map((metric) => (
-              <div key={metric.label} className="rounded-md border border-white/10 bg-white/[0.035] p-4">
-                <div className="font-display text-4xl leading-none text-white">{metric.value}</div>
-                <div className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">{metric.label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.aside>
+        <ul className="animate-rise mt-10 flex justify-center gap-6 [animation-delay:650ms] lg:justify-start">
+          {socials.map(({ label, href, Icon, external }) => (
+            <li key={label}>
+              <a
+                href={href}
+                aria-label={label}
+                {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                className="text-white/80 transition hover:text-glow"
+              >
+                <Icon className="size-6" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll down"
+        className="absolute bottom-6 right-6 z-10 hidden items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-white/80 transition hover:text-white md:flex"
+      >
+        Scroll down
+        <ArrowDown className="size-4" aria-hidden="true" />
+      </a>
     </section>
   );
 }

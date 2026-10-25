@@ -1,15 +1,15 @@
 export const profile = {
   name: "Praise Daniel",
   alias: "Dwonder / dwonder5",
-  title: "Full-Stack Platform Engineer",
+  title: "Software Engineer",
   headline: "Platforms, Not Pages.",
   summary:
-    "I build custom PHP/MySQL platforms for organizations that need real software: admin systems, media pipelines, approval workflows, REST APIs, AI integrations, and production recovery on hosting environments that demand discipline.",
+    "I'm a Nigerian software engineer who builds full-stack and backend systems for real operations: ordering and payments, streaming, review workflows, admin dashboards, APIs and AI integrations. I take a product from idea to architecture, build, deployment and improvement.",
   location: "Nigeria",
   email: "danes0463@gmail.com",
   phone: "09162146467",
   github: "https://github.com/ghostfire12-arch",
-  availability: "Open for platform builds, system recovery, and AI integration work",
+  availability: "Open to freelance builds, product work, system recovery and AI integration",
   metrics: [
     { value: "6+", label: "Production systems" },
     { value: "5", label: "Core industries" },
@@ -17,6 +17,25 @@ export const profile = {
     { value: "100%", label: "Client-owned systems" }
   ]
 };
+
+export const stackMarquee = [
+  "PHP",
+  "Laravel",
+  "Node.js",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Tailwind CSS",
+  "MySQL",
+  "PostgreSQL",
+  "Flutter",
+  "FFmpeg",
+  "HLS",
+  "Docker",
+  "Linux",
+  "Git"
+];
 
 export const projects = [
   {
@@ -76,6 +95,40 @@ export const projects = [
     color: "sky"
   },
   {
+    name: "Rhapsody Order Portal",
+    type: "Publication Ordering & Payments Platform",
+    status: "Business App",
+    summary:
+      "A digital ordering platform built around publication ordering, customer management, payment workflows and administrative operations.",
+    impact:
+      "Moves ordering, payment checks and fulfilment into one place that staff and customers both use.",
+    stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS", "APIs"],
+    architecture: ["Customer account", "Order", "Payment", "Verification", "Admin fulfilment"],
+    color: "teal"
+  },
+  {
+    name: "WorkEthics",
+    type: "Workplace Ethics Platform",
+    status: "Business App",
+    summary:
+      "A digital platform built around workplace ethics, organizational workflows and day-to-day business functionality, with user management behind it.",
+    impact: "Gives an organization one system for its people and its processes.",
+    stack: ["Web technologies", "Database systems", "APIs"],
+    architecture: ["User accounts", "Workflows", "Business rules", "Administration"],
+    color: "sky"
+  },
+  {
+    name: "Logistics & Transportation Systems",
+    type: "Operations Software",
+    status: "Exploration",
+    summary:
+      "Digital solutions for transportation, logistics, vehicle services and the operational workflows around them.",
+    impact: "Explores how booking, service management and operations can run from a single system.",
+    stack: ["Service management", "Business operations", "Web and mobile"],
+    architecture: ["Request", "Dispatch", "Service", "Operations view"],
+    color: "amber"
+  },
+  {
     name: "Pre-Order Commerce Platform",
     type: "Custom Commerce System",
     status: "Business App",
@@ -126,6 +179,20 @@ export const capabilities = [
     signal: "Modern platform extension"
   },
   {
+    title: "Payments & Ordering",
+    level: "Advanced",
+    copy:
+      "Product ordering, payment flows, payment verification, order management and recurring-order concepts for businesses that take money online.",
+    signal: "Revenue workflows"
+  },
+  {
+    title: "Mobile with Flutter",
+    level: "Intermediate",
+    copy:
+      "Cross-platform mobile apps in Flutter and Dart, connected to the same backends and APIs as the web products.",
+    signal: "One product, every screen"
+  },
+  {
     title: "Frontend Product UI",
     level: "Intermediate+",
     copy:
@@ -172,20 +239,32 @@ export const industries = [
 
 export const stackGroups = [
   {
-    title: "Core Stack",
-    items: ["PHP 8+", "MySQL / MariaDB", "HTML5", "CSS3", "Vanilla JS", "REST APIs", "cPanel", "Apache"]
+    title: "Languages",
+    items: ["PHP", "JavaScript", "TypeScript", "Python", "Dart", "C++"]
   },
   {
-    title: "Media Systems",
-    items: ["HLS.js", "FFmpeg", "Bunny CDN", "m3u8", "Chunked uploads", "Live stream logic"]
+    title: "Frontend",
+    items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Bootstrap"]
   },
   {
-    title: "Integrations",
-    items: ["KingsChat OAuth", "Groq API", "Paystack", "OneSignal", "TinyMCE", "Chart.js"]
+    title: "Backend and data",
+    items: ["PHP", "Laravel", "Node.js", "REST APIs", "Authentication", "MySQL", "PostgreSQL", "SQLite"]
   },
   {
-    title: "Modern Frontend",
-    items: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion", "Design systems"]
+    title: "Mobile",
+    items: ["Flutter", "Dart"]
+  },
+  {
+    title: "Media",
+    items: ["FFmpeg", "HLS", "Video processing", "CDN", "Streaming infrastructure"]
+  },
+  {
+    title: "Infrastructure",
+    items: ["Git", "GitHub", "Linux", "cPanel", "VPS", "Docker"]
+  },
+  {
+    title: "AI and automation",
+    items: ["AI APIs", "AI integrations", "Automation", "Developer tools"]
   }
 ];
 

@@ -1,38 +1,41 @@
-import { Reveal } from "@/components/ui/motion";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { services } from "@/data/profile";
+import { profile, services } from "@/data/profile";
 
 export function Services() {
   return (
-    <section id="services" className="px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          eyebrow="Commercial Offers"
-          title="Services serious clients understand quickly."
-          copy="The offers are packaged around outcomes: build the platform, own the media layer, add AI to the system, or recover production when things fail."
-        />
+    <>
+      <section id="services" className="px-6 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="mb-14 max-w-3xl font-display text-4xl leading-tight md:text-6xl">Services.</h2>
 
-        <div className="grid gap-5 lg:grid-cols-4">
-          {services.map((service, index) => (
-            <Reveal key={service.title} delay={index * 0.06}>
-              <article className="flex h-full flex-col rounded-xl border border-white/10 bg-panel2/70 p-6 transition hover:border-teal/35 hover:bg-panel2">
-                <div className="mb-6 font-mono text-[10px] uppercase tracking-[0.28em] text-dim">Offer 0{index + 1}</div>
-                <h3 className="font-display text-4xl leading-none text-white">{service.title}</h3>
-                <div className="mt-4 font-mono text-sm text-teal">{service.price}</div>
-                <p className="mt-5 text-sm leading-7 text-muted">{service.copy}</p>
-                <div className="mt-8 space-y-3">
-                  {service.includes.map((item) => (
-                    <div key={item} className="flex gap-3 text-sm text-text">
-                      <span className="mt-2 h-px w-4 bg-teal" />
-                      <span>{item}</span>
-                    </div>
-                  ))}
+          <div className="grid gap-x-16 md:grid-cols-2">
+            {services.map((service) => (
+              <article key={service.title} className="border-t border-line py-8">
+                <div className="flex items-baseline justify-between gap-6">
+                  <h3 className="font-display text-2xl leading-tight md:text-3xl">{service.title}</h3>
+                  <p className="shrink-0 text-sm font-medium text-accent">{service.price}</p>
                 </div>
+                <p className="mt-4 max-w-[52ch] text-muted">{service.copy}</p>
+                <p className="mt-4 text-sm text-muted">
+                  Includes {service.includes.map((item) => item.toLowerCase()).join(", ")}.
+                </p>
               </article>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="on-dark bg-ink px-6 py-20 text-white md:px-10" aria-label="At a glance">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-10 md:grid-cols-4">
+          {profile.metrics.map((metric) => (
+            <div key={metric.label} className="flex flex-col">
+              <dd className="order-1 font-display text-5xl md:text-6xl">{metric.value}</dd>
+              <dt className="order-2 mt-2 max-w-[20ch] text-sm uppercase tracking-[0.15em] text-white/65">
+                {metric.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </>
   );
 }
